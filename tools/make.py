@@ -6,7 +6,18 @@ import numpy as np,cv2,build as b
 from PIL import Image,ImageDraw,ImageFont
 def load(i):
     sp=importlib.util.spec_from_file_location("ep",f"{ROOT}/episodes/{i}/ep.py");e=importlib.util.module_from_spec(sp);sp.loader.exec_module(e)
-    b.S,b.FIX,b.HEAD,b.EDN,b.EDD,b.LABEL,b.scene,b.ART=e.S,e.FIX,e.HEAD,e.EDN,e.EDD,e.LABEL,e.scene,e.ART;return e
+    b.S,b.FIX,b.HEAD,b.EDN,b.EDD,b.LABEL,b.scene,b.ART=e.S,e.FIX,e.HEAD,e.EDN,e.EDD,e.LABEL,getattr(e,"scene",None),dict(getattr(e,"ART",{}))
+    if hasattr(e,"SC"):
+        import parts;parts.use(e.EDN);own=e.scene if hasattr(e,"scene") else None
+        for k,(n,a) in e.SC.items():
+            if n=="art":b.ART[k]=parts.ARTS[a] if isinstance(a,str) else a
+        def scene(k,u):
+            if k in e.SC:n,a=e.SC[k];return parts.P[n](u,**a)
+            return own(k,u)
+        b.scene=scene
+    bad=[s[0] for s in b.S if len(s[3])>3 or any(len(x)>18 for x in s[3])]
+    if bad:print("字幕が長すぎます",bad)
+    return e
 def readings():
     from yomi_check import check
     ng=0
