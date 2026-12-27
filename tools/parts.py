@@ -72,7 +72,7 @@ def sides(u,a,c,note=""):
     return o+T(468,675,note,30,836,H["MUT"],500,"middle")
 def line(u,title,pts,mark=None,note="縦軸は0から始まりません"):
     """折れ線。pts=[(名前,数値,表示)] 最大6点。mark=(数値,名前)の横線"""
-    o=head(title,note);v=[p[1] for p in pts]+([mark[0]] if mark else []);lo,hi=min(v),max(v);g=(hi-lo) or 1;Y=lambda n:540-(n-lo)/g*340;X=[130+i*676/(len(pts)-1) for i in range(len(pts))];k=b.ez(u/1.2)*(len(pts)-1)
+    o=head(title)+(T(50,684,note,34,836,H["INK"],700) if note else "");v=[p[1] for p in pts]+([mark[0]] if mark else []);lo,hi=min(v),max(v);g=(hi-lo) or 1;Y=lambda n:540-(n-lo)/g*340;X=[130+i*676/(len(pts)-1) for i in range(len(pts))];k=b.ez(u/1.2)*(len(pts)-1)
     if mark:o+=f'<path d="M70 {Y(mark[0]):.0f}H870" stroke="{H["AC"]}" stroke-width="4" stroke-dasharray="14 10"/>'+T(74,Y(mark[0])-12,mark[1],28,300,H["AC"])
     d=f"M{X[0]} {Y(pts[0][1]):.1f}"
     for i in range(1,len(pts)):
