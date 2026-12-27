@@ -5,6 +5,7 @@ MODELS=_o.environ.get("NEWS_MODELS",_o.path.join(_o.path.dirname(_o.path.abspath
 from design import podium
 W,H,FPS=1080,1920,30
 EDN,EDD="朝刊","12月24日"
+BRAND="アサヨルTimes"
 BG,INK,MUT,AC,LN="#F7FAFC","#17243A","#5E6E86","#E2602F","#D5DFE8"
 PB,BL,GR="#E3ECF3","#2F5D9B","#9DB0C4"
 F='font-family="Noto Sans CJK JP"'
@@ -136,10 +137,10 @@ def rast(svg,w):
 def panel(k,u): return rast(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 700"><g {F}>{scene(k,u)}</g></svg>',936)
 def base(i,cap):
     n=i[:3];s=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="{BG}"/><g {F}>'
-    s+=r(72,140,142,68,AC,34)+t(143,190,EDN,44,BG,900,"middle")+t(238,190,EDD,42)+t(1008,188,LABEL,30,MUT,500,"end")
+    s+=r(72,140,142,68,AC,34)+t(143,190,EDN,44,BG,900,"middle")+t(238,190,EDD,42)+(t(1008,172,BRAND,40,INK,900,"end")+t(1008,216,LABEL,26,MUT,500,"end") if LABEL else t(1008,190,BRAND,42,INK,900,"end"))
     m=0 if n=="OPE" else 5 if n=="END" else int(n[1:])
     for j in range(4): s+=r(72+j*237,238,225,8,AC if j<m else LN,4)
-    c,h=HEAD.get(n,("",["1日6分で、","世の中に追いつく。"]))
+    c,h=HEAD.get(n,("",["朝と夜の数分で、","世の中に追いつく。"]))
     s+=t(72,330,c,38,AC)+"".join(t(72,416+j*88,x,72,INK,900) for j,x in enumerate(h))
     s+="".join(t(72,1356+j*84,x,54) for j,x in enumerate(cap))
     return rast(s+'</g></svg>',1080)

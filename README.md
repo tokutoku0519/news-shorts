@@ -1,4 +1,4 @@
-# news-shorts
+# アサヨルTimes(news-shorts)
 
 朝刊・夕刊ニュースショートの動画と制作ツールです。
 

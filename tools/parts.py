@@ -22,7 +22,7 @@ bg=lambda c=None:b.r(0,0,936,700,c or H["PB"],0)
 card=lambda x,y,w,h:b.r(x,y,w,h,H["CD"],20)
 def head(t,note=""): return bg()+T(50,80,t,38,836)+(T(50,680,note,28,836,H["MUT"],500) if note else "")
 def opening(u,date,items):
-    o=bg(H["OP"])+T(60,130,date,44,800,"#FFB48E")+T(60,220,b.EDN,92,800,"#fff",900);g=min(98,390//max(len(items),1))
+    o=bg(H["OP"])+T(60,128,b.BRAND,76,816,"#fff",900)+T(60,212,f"{date} {b.EDN}",52,816,"#FFB48E");g=min(98,390//max(len(items),1))
     for i,s in enumerate(items):
         y=280+i*g;o+=b.fade(u,.25+i*.3,b.r(60,y,54,54,H["AC"],27)+T(87,y+40,i+1,34,50,"#fff",900,"middle")+T(136,y+41,s,42,750,"#fff"))
     return o
