@@ -20,7 +20,7 @@ def T(x,y,s,z,mx,c=None,w=700,a="start"):
     return b.t(x,y,s,z,c,w,a)
 bg=lambda c=None:b.r(0,0,936,700,c or H["PB"],0)
 card=lambda x,y,w,h:b.r(x,y,w,h,H["CD"],20)
-def head(t,note=""): return bg()+T(50,80,t,38,836)+(T(50,680,note,28,836,H["MUT"],500) if note else "")
+def head(t,note=""): return bg()+T(50,80,t,38,836)+(T(50,674,note,36,836,H["INK"],700) if note else "")
 def opening(u,date,items):
     o=bg(H["OP"])+T(60,128,b.BRAND,76,816,"#fff",900)+T(60,212,f"{date} {b.EDN}",52,816,"#FFB48E");g=min(98,390//max(len(items),1))
     for i,s in enumerate(items):
@@ -43,7 +43,7 @@ def compare(u,title,a,c,mark="",note=""):
         h=370*v/m*q;o+=b.r(x,590-h,216,h,k,10)+T(x+108,640,l,34,330,None,700,"middle")+T(x+108,574-h,s,48,340,None,900,"middle")
     return o+(b.fade(u,1,T(468,130,mark,42,800,H["AC"],900,"middle")) if mark else "")
 def number(u,label,big,sub="",note=""):
-    return bg()+card(90,100,756,440)+T(468,200,label,40,690,H["MUT"],700,"middle")+T(468,370,big,130,690,None,900,"middle")+b.fade(u,.4,T(468,475,sub,50,690,H["AC"],900,"middle"))+T(468,625,note,36,836,H["MUT"],500,"middle")
+    return bg()+card(90,100,756,440)+T(468,200,label,40,690,H["MUT"],700,"middle")+T(468,370,big,130,690,None,900,"middle")+b.fade(u,.4,T(468,475,sub,50,690,H["AC"],900,"middle"))+T(468,625,note,36,836,H["INK"],700,"middle")
 def steps(u,title,rows,on=0,note=""):
     """順番。rows=[(見出し,補足)] 最大4つ。on=強調する番号"""
     o=head(title,note);g=min(138,520//len(rows))
@@ -69,7 +69,7 @@ def sides(u,a,c,note=""):
     o=bg()
     for i,(n,p,q) in enumerate((a,c)):
         y=50+i*290;o+=b.fade(u,i*.4,card(50,y,836,262)+b.r(50,y,16,262,H["AC"] if i==0 else H["BL"],8)+T(100,y+66,n,42,750,H["AC"] if i==0 else H["BL"],900)+T(100,y+146,p,46,750,None,900)+T(100,y+210,q,46,750,None,900))
-    return o+T(468,675,note,30,836,H["MUT"],500,"middle")
+    return o+T(468,675,note,36,836,H["INK"],700,"middle")
 def line(u,title,pts,mark=None,note="縦軸は0から始まりません"):
     """折れ線。pts=[(名前,数値,表示)] 最大6点。mark=(数値,名前)の横線"""
     o=head(title)+(T(50,684,note,34,836,H["INK"],700) if note else "");v=[p[1] for p in pts]+([mark[0]] if mark else []);lo,hi=min(v),max(v);g=(hi-lo) or 1;Y=lambda n:540-(n-lo)/g*340;X=[130+i*676/(len(pts)-1) for i in range(len(pts))];k=b.ez(u/1.2)*(len(pts)-1)
